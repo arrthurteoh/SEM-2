@@ -17,9 +17,22 @@ exports.login = async (req, res) => {
         if(!user || !user.comparePassword(req.body.password)){
             throw new Error("Invalid username or password!")
         }
-        const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, { expiresIn: '1d' })
+        const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET_KEY, { expiresIn: '1d' })
         res.json({ message: "Login successful", token })
     } catch (err) {
+        res.status(400).json({ error: err.message })
+    }
+}
+
+exports.me = async (req, res) => {
+    try{
+        const user = await User.findById(req.user) // Notice you can use req.user here?
+        // It came from your auth middleware -> because you set req.user = user.
+        if(!user){
+            throw new Error("User not found!")
+        }
+        res.json(user)
+    }catch(err){
         res.status(400).json({ error: err.message })
     }
 }

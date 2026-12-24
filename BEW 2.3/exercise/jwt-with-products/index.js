@@ -1,12 +1,14 @@
 const express = require("express")
-const user_route = require("./routes/user_route")
+const user_routes = require("./routes/user_routes")
+const product_routes = require("./routes/product_routes")
 const mongoose = require("mongoose")
 require("dotenv").config()
 
 const app = express()
 const PORT = 3000
 
-app.use("/user", user_route)
+app.use("/user", user_routes)
+app.use("/product", product_routes)
 
 mongoose
     .connect(process.env.MONGODB_URI)
